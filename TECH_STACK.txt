@@ -1,0 +1,9 @@
+Flutter + Dart / Material 3 for the Android UI.
+SQLite for private, scoped on-device records. Integer minor currency units.
+Firebase Auth + Firestore for optional accounts and private cloud sync.
+Supabase Edge Functions for public educational prompts with verified Firebase sign-in
+and request bounds, and process authenticated cloud-only actions.
+Google ML Kit Text Recognition + Image Picker for on-device receipt review.
+Local Auth for optional device lock. Shared Preferences for appearance and
+device-only preferences, not for bank credentials. PDF/CSV reports from real data.
+Manrope and Inter (OFL) in a dark-only black-and-orange interface.

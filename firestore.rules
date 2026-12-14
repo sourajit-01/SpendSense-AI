@@ -1,0 +1,40 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{db}/documents {
+    function owned(uid) { return request.auth != null && request.auth.uid == uid; }
+    function active(uid) { return !exists(/databases/$(db)/documents/accountDeletions/$(uid)); }
+    function record(key) {
+      let d = request.resource.data;
+      return d.keys().hasOnly(['key','collection','id','data','updatedAt','removed'])
+        && d.key == key
+        && d.collection is string && d.collection.size() > 0 && d.collection.size() <= 40
+        && d.id is string && d.id.size() > 0 && d.id.size() <= 160
+        && d.data is map && d.data.size() <= 40
+        && d.updatedAt is int && d.updatedAt >= 0
+        && d.updatedAt <= request.time.toMillis() + 300000
+        && d.removed is bool;
+    }
+    match /users/{uid}/records/{key} {
+      allow read: if owned(uid) && active(uid);
+      allow create: if owned(uid) && active(uid) && record(key);
+      allow update: if owned(uid) && active(uid) && record(key)
+        && request.resource.data.updatedAt > resource.data.updatedAt;
+      allow delete: if false;
+    }
+    function groupMember(groupId) {
+      return request.auth != null && request.auth.token.email_verified == true
+        && active(request.auth.uid)
+        && request.auth.uid in get(/databases/$(db)/documents/expenseGroups/$(groupId)).data.memberIds;
+    }
+    match /expenseGroups/{groupId} {
+      allow read: if request.auth != null && request.auth.token.email_verified == true
+        && active(request.auth.uid) && request.auth.uid in resource.data.memberIds;
+      allow write: if false;
+      match /{collection}/{recordId} {
+        allow read: if (collection == 'expenses' || collection == 'settlements') && groupMember(groupId);
+        allow write: if false;
+      }
+    }
+    match /{document=**} { allow read, write: if false; }
+  }
+}

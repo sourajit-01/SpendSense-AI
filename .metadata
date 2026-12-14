@@ -1,0 +1,13 @@
+# Flutter project metadata
+version:
+  revision: "7ba05ddf9b7af365a5d690bd7c42718d74a17a75"
+  channel: "stable"
+project_type: app
+migration:
+  platforms:
+    - platform: root
+      create_revision: 7ba05ddf9b7af365a5d690bd7c42718d74a17a75
+      base_revision: 7ba05ddf9b7af365a5d690bd7c42718d74a17a75
+    - platform: android
+      create_revision: 7ba05ddf9b7af365a5d690bd7c42718d74a17a75
+      base_revision: 7ba05ddf9b7af365a5d690bd7c42718d74a17a75

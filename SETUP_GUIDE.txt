@@ -1,0 +1,30 @@
+ANDROID: The included google-services.json points to the existing SpendSense AI Firebase project. For that project use a normal Android Studio Run or flutter run. The Firebase-config flag below is for a custom Firebase override only.
+
+SPENDSENSE AI / ANDROID
+1. Extract the ZIP and open the SpendSenseAI folder in Android Studio.
+2. Use Flutter 3.50+ with Dart 3.14+, a compatible JDK and Android SDK.
+3. In the Android Studio project terminal: flutter pub get
+4. Complete the Firebase setup below, then select a device and run with the Firebase config flag.
+5. Sign in or create an account. There is no guest mode.
+6. From Home, create a wallet, then add an expense.
+
+FIREBASE SIGN-IN SETUP
+Register dev.sourajit.spendsense as an Android app in your Firebase project.
+Enable Email/Password Authentication and create Firestore in production mode.
+On the registered Android app’s settings page, download google-services.json.
+Place it in android/app, then run .\scripts\configure-firebase.ps1 from the project root.
+This makes firebase.client.json locally, without printing or storing a Gemini secret.
+Run with: flutter run --dart-define-from-file=firebase.client.json
+In Android Studio you can use this flag in Run > Edit Configurations > Additional run args.
+Follow AI_RELEASE.md for Android AI and BACKEND.md for other backend features. Never put GEMINI_API_KEY in Flutter.
+
+APPEARANCE
+The app uses one dark theme: charcoal and burnt orange, with Manrope and Inter.
+
+BUILD
+flutter analyze
+flutter test
+flutter build apk --debug
+For a signed Android App Bundle, configure a release keystore (not included),
+remove the development signing fallback, and use flutter build appbundle --release.
+No signed APK is supplied.

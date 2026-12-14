@@ -1,0 +1,8 @@
+Sign in to your configured Firebase account before opening the workspace.
+Create a wallet with its currency and optional opening balance.
+Record income, expenses or wallet transfers. Filter or export reviewed records.
+Use budgets, goals and recurring bills for planning. Mark payments manually;
+the app never moves funds. Categories, charts and forecasts use stored records.
+For AI, verify the Firebase account and configure the Supabase AI endpoint. See AI_RELEASE.md.
+On explicit question submission, only a narrow totals summary and the question
+go to the AI. Treat returned suggestions as informational.

@@ -1,0 +1,20 @@
+rules_version = '2';
+service firebase.storage {
+  match /b/{bucket}/o {
+    function owned(uid) { return request.auth != null && request.auth.uid == uid
+        && !firestore.exists(/databases/(default)/documents/accountDeletions/$(uid)); }
+    function photo(size) {
+      return request.resource.size > 0 && request.resource.size <= size
+          && request.resource.contentType.matches('image/(jpeg|png|webp)');
+    }
+    match /users/{uid}/receipts/{file} {
+      allow read, delete: if owned(uid);
+      allow create, update: if owned(uid) && photo(8 * 1024 * 1024);
+    }
+    match /users/{uid}/profile/{file} {
+      allow read, delete: if owned(uid);
+      allow create, update: if owned(uid) && photo(5 * 1024 * 1024);
+    }
+    match /{path=**} { allow read, write: if false; }
+  }
+}
